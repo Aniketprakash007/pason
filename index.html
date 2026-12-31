@@ -428,7 +428,7 @@ function unlockWebsite() {
 }
 
 let current = 0;
-
+let aniketAttempts = 0;
 const pages = document.querySelectorAll('.page');
 
 function go(n) {
@@ -466,14 +466,42 @@ function runAway() {
 // Desktop: Aniket escapes from the mouse.
 // Mobile: she can try tapping him!
 
+// Desktop: Run away when cursor approaches
 aniket.addEventListener('pointerenter', function(e) {
-  if(e.pointerType === 'mouse') {
+  if (e.pointerType === 'mouse') {
     runAway();
   }
 });
 
-aniket.addEventListener('click', function() {
-  answer('aniket');
+// Mobile: Make Seetu try multiple times
+aniket.addEventListener('touchstart', function(e) {
+  e.preventDefault();
+  aniketAttempts++;
+
+  if (aniketAttempts < 5) {
+    runAway();
+
+    document.getElementById('hint').innerText =
+      `HAHA! TRY AGAIN SEETU! 😂 ${aniketAttempts}/5`;
+
+  } else {
+    answer('aniket');
+  }
+}, { passive: false });
+
+// Desktop click: Also allow catching after 5 attempts
+aniket.addEventListener('click', function(e) {
+  e.preventDefault();
+  aniketAttempts++;
+
+  if (aniketAttempts < 5) {
+    runAway();
+
+    document.getElementById('hint').innerText =
+      `CATCH ME IF YOU CAN! 😂 ${aniketAttempts}/5`;
+  } else {
+    answer('aniket');
+  }
 });
 
 function answer(person) {
