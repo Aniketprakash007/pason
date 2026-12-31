@@ -198,17 +198,30 @@ button:hover {
   font-size: 19px;
 }
 
-#aniket {
-  left: 8%;
-  background: #fff0f6;
-  color: #bc5786;
-  border: 2px solid #f3c7dc;
-}
+@media (max-width: 600px) {
+  #choiceArea {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+  }
 
-#seetu {
-  right: 8%;
-  background: linear-gradient(135deg, #f58bb5, #d45e98);
-  color: white;
+  #aniket {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 5;
+  }
+
+  #seetu {
+    position: relative;
+    margin-top: 100px;
+    z-index: 2;
+  }
 }
 
 #result {
@@ -453,14 +466,15 @@ const funnyMessages = [
 ];
 
 function runAway() {
-  const maxX = area.clientWidth - aniket.offsetWidth;
-  const maxY = area.clientHeight - aniket.offsetHeight;
+  const maxX = Math.max(0, area.clientWidth - aniket.offsetWidth);
+  const maxY = Math.max(0, area.clientHeight - aniket.offsetHeight);
 
   aniket.style.left = Math.random() * maxX + 'px';
   aniket.style.top = Math.random() * maxY + 'px';
 
-  document.getElementById('hint').innerText =
-    funnyMessages[Math.floor(Math.random()*funnyMessages.length)];
+  const hint = document.getElementById('hint');
+  hint.innerText =
+    funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
 }
 
 // Desktop: Aniket escapes from the mouse.
